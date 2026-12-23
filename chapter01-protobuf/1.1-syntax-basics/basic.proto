@@ -1,0 +1,26 @@
+// basic.proto —— 1.1 语法基础示例
+//
+// 演示 proto3 最基本的语法元素：syntax、package、message、标量字段与字段编号。
+//
+// @author 陈维桐 <qinkili@126.com>
+
+// ① 必须放在文件首行（注释除外），声明使用 proto3 语法。
+syntax = "proto3";
+
+// ② 包名：避免不同文件间的命名冲突，生成 C++ 代码时对应命名空间 tutorial。
+package tutorial;
+
+// ③ 一个消息定义，等价于 C++ 中的一个 struct / class。
+message Person {
+  // ④ 字段：`类型 字段名 = 字段编号;`
+  //    - 字段名使用小写 + 下划线（Google 命名规范）。
+  //    - 字段编号必须唯一，且一旦使用尽量不要修改。
+  string name = 1;   // 姓名，字符串
+  int32 age = 2;     // 年龄，32 位有符号整数
+  bool is_student = 3;  // 是否为学生
+  float height = 4;     // 身高（米），单精度浮点
+  double weight = 5;    // 体重（千克），双精度浮点
+  bytes avatar = 6;     // 头像，任意字节序列
+  uint32 id = 7;        // 编号，无符号 32 位整数
+  int64 created_at = 8; // 创建时间戳，64 位整数
+}

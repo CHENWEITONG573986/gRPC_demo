@@ -1,0 +1,31 @@
+// echo.proto —— 第 6 章：元数据 / 截止时间 / 取消
+//
+// 定义一个 Echo 服务，用于演示：
+//   - 元数据（Metadata）：自定义请求头 / 尾部元数据；
+//   - 截止时间（Deadline）：客户端超时；
+//   - 取消（Cancellation）：客户端主动取消调用。
+//
+// @author 陈维桐 <qinkili@126.com>
+
+syntax = "proto3";
+
+package echo;
+
+// Echo 服务。
+service Echo {
+  // 一元回显：立即返回，用于演示元数据。
+  rpc UnaryEcho(EchoRequest) returns (EchoReply) {}
+
+  // 慢速回显：服务端故意耗时（约 10 秒），用于演示截止时间与取消。
+  rpc SlowEcho(EchoRequest) returns (EchoReply) {}
+}
+
+// 回显请求。
+message EchoRequest {
+  string message = 1;  // 要回显的内容
+}
+
+// 回显响应。
+message EchoReply {
+  string message = 1;  // 回显后的内容
+}

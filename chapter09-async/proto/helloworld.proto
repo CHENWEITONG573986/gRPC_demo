@@ -1,0 +1,25 @@
+// helloworld.proto —— 第 9 章：异步 API（CompletionQueue）
+//
+// 复用 Hello World 服务，演示基于 CompletionQueue 的异步服务端与客户端。
+//
+// @author 陈维桐 <qinkili@126.com>
+
+syntax = "proto3";
+
+package helloworld;
+
+// gRPC 服务定义。
+service Greeter {
+  // 一元调用。
+  rpc SayHello(HelloRequest) returns (HelloReply) {}
+}
+
+// 请求消息。
+message HelloRequest {
+  string name = 1;  // 请求者姓名
+}
+
+// 响应消息。
+message HelloReply {
+  string message = 1;  // 服务端返回的问候语
+}

@@ -1,0 +1,40 @@
+// person.proto —— 1.4 序列化/反序列化示例所用消息
+//
+// 定义了一个综合使用标量、枚举、嵌套消息、repeated、map、oneof 的消息，
+// 用于演示 protobuf 在 C++ 中的序列化与反序列化。
+//
+// @author 陈维桐 <qinkili@126.com>
+
+syntax = "proto3";
+
+// 包名，生成 C++ 代码后对应命名空间 demo。
+package demo;
+
+// 性别枚举。
+enum Gender {
+  GENDER_UNSPECIFIED = 0;  // 未指定（默认值）
+  GENDER_MALE = 1;         // 男
+  GENDER_FEMALE = 2;       // 女
+}
+
+// 人：演示各类字段的序列化。
+message Person {
+  // 嵌套消息：地址。
+  message Address {
+    string city = 1;    // 城市
+    string street = 2;  // 街道
+  }
+
+  string name = 1;              // 姓名
+  int32 age = 2;                // 年龄
+  Gender gender = 3;            // 性别（枚举）
+  Address address = 4;          // 地址（嵌套消息）
+  repeated string hobbies = 5;  // 爱好（repeated）
+  map<string, int32> scores = 6;  // 分数（map）
+
+  // 联系方式二选一（oneof）。
+  oneof contact {
+    string email = 7;   // 邮箱
+    string phone = 8;   // 电话
+  }
+}

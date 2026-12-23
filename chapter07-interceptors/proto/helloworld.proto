@@ -1,0 +1,25 @@
+// helloworld.proto —— 第 7 章：拦截器
+//
+// 复用 Hello World 服务，演示拦截器（Interceptor）的用法。
+//
+// @author 陈维桐 <qinkili@126.com>
+
+syntax = "proto3";
+
+package helloworld;
+
+// gRPC 服务定义。
+service Greeter {
+  // 一元调用。
+  rpc SayHello(HelloRequest) returns (HelloReply) {}
+}
+
+// 请求消息。
+message HelloRequest {
+  string name = 1;  // 请求者姓名
+}
+
+// 响应消息。
+message HelloReply {
+  string message = 1;  // 服务端返回的问候语
+}

@@ -1,0 +1,68 @@
+// bookstore.proto —— 第 10 章：综合实战项目
+//
+// 一个"书店"服务，综合运用前面各章的知识：
+//   - 一元 RPC      ：GetBook / CreateBook / DeleteBook
+//   - 服务端流式    ：ListBooks（列出所有书）
+//   - 客户端流式    ：BatchCreateBooks（批量创建）
+//   - 元数据认证    ：客户端需携带 authorization 令牌
+//   - 错误处理      ：NOT_FOUND / ALREADY_EXISTS / INVALID_ARGUMENT / UNAUTHENTICATED
+//
+// @author 陈维桐 <qinkili@126.com>
+
+syntax = "proto3";
+
+package bookstore;
+
+// 书店服务。
+service Bookstore {
+  // 查询单本书：不存在返回 NOT_FOUND。
+  rpc GetBook(GetBookRequest) returns (Book) {}
+
+  // 列出所有书（服务端流式）：逐本返回。
+  rpc ListBooks(ListBooksRequest) returns (stream Book) {}
+
+  // 创建书：已存在返回 ALREADY_EXISTS，字段非法返回 INVALID_ARGUMENT。
+  rpc CreateBook(CreateBookRequest) returns (Book) {}
+
+  // 删除书：不存在返回 NOT_FOUND。
+  rpc DeleteBook(DeleteBookRequest) returns (DeleteBookResponse) {}
+
+  // 批量创建（客户端流式）：逐个接收，返回成功创建的数量。
+  rpc BatchCreateBooks(stream CreateBookRequest) returns (BatchCreateResponse) {}
+}
+
+// 书籍信息。
+message Book {
+  string isbn = 1;    // ISBN 编号（唯一标识）
+  string title = 2;   // 书名
+  string author = 3;  // 作者
+  double price = 4;   // 价格
+}
+
+// 查询书籍请求。
+message GetBookRequest {
+  string isbn = 1;
+}
+
+// 列出书籍请求（空消息，用于服务端流式）。
+message ListBooksRequest {}
+
+// 创建书籍请求。
+message CreateBookRequest {
+  Book book = 1;
+}
+
+// 删除书籍请求。
+message DeleteBookRequest {
+  string isbn = 1;
+}
+
+// 删除书籍响应。
+message DeleteBookResponse {
+  bool success = 1;  // 是否删除成功
+}
+
+// 批量创建响应。
+message BatchCreateResponse {
+  int32 created_count = 1;  // 成功创建的数量
+}

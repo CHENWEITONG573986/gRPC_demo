@@ -1,0 +1,48 @@
+// calculator.proto —— 第 4 章：四种 RPC 通信模式
+//
+// 用一个"计算器"服务演示 gRPC 支持的四种调用模式：
+//   1. 一元 RPC         ：Add
+//   2. 服务端流式 RPC   ：PrimeFactors
+//   3. 客户端流式 RPC   ：Average
+//   4. 双向流式 RPC     ：RunningSum
+//
+// @author 陈维桐 <qinkili@126.com>
+
+syntax = "proto3";
+
+package calculator;
+
+// 计算器服务。
+service Calculator {
+  // ① 一元 RPC：一个请求，一个响应（最简单，类似普通函数调用）。
+  rpc Add(TwoNumbers) returns (Result) {}
+
+  // ② 服务端流式：客户端发一个请求，服务端返回一串响应。
+  //    关键字 `stream` 放在 `returns` 的响应类型前。
+  rpc PrimeFactors(Number) returns (stream Number) {}
+
+  // ③ 客户端流式：客户端发送一串请求，服务端返回一个响应。
+  //    关键字 `stream` 放在 `rpc` 的请求类型前。
+  rpc Average(stream Number) returns (Result) {}
+
+  // ④ 双向流式：客户端和服务端各自独立地发送一串消息。
+  //    请求与响应类型前都加 `stream`。
+  rpc RunningSum(stream Number) returns (stream Result) {}
+}
+
+// 单个整数。
+message Number {
+  int32 value = 1;  // 数值
+}
+
+// 两个整数（用于 Add）。
+message TwoNumbers {
+  int32 a = 1;  // 加数 a
+  int32 b = 2;  // 加数 b
+}
+
+// 计算结果。
+message Result {
+  int32 value = 1;     // 结果值
+  string message = 2;  // 附加说明
+}

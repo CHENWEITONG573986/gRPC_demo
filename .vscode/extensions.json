@@ -1,0 +1,9 @@
+{
+  // 推荐安装的扩展，打开本仓库后 VS Code 会弹出安装提示。
+  "recommendations": [
+    "ms-vscode.cpptools",       // 微软 C/C++ 官方扩展（提供 IntelliSense）
+    "llvm-vs-code-extensions.vscode-clangd", // 可选: clangd，需与 C/C++ 扩展二选一
+    "xaver.clang-format",       // clang-format 格式化支持（Google 风格）
+    "zxh404.vscode-proto3"      // proto3 语法高亮
+  ]
+}

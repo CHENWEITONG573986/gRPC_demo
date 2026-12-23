@@ -1,0 +1,43 @@
+{
+  // ---- C/C++ 扩展基础配置 ----
+  // 当某个章节自身带有 .vscode 或构建目录时，可用 C_Cpp.default.* 覆盖。
+  "C_Cpp.default.cppStandard": "c++17",
+  "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
+
+  // ---- clangd（若你安装的是 clangd 而非微软 C/C++ 扩展）----
+  "clangd.arguments": [
+    "--compile-commands-dir=${workspaceFolder}/build",
+    "--header-insertion=never"
+  ],
+
+  // ---- 编辑器通用 ----
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  // ---- C++ 文件关联 ----
+  "files.associations": {
+    "*.proto": "proto",
+    "*.h": "cpp",
+    "*.cc": "cpp"
+  },
+  "ROS2.distro": "lyrical",
+  "python.autoComplete.extraPaths": [
+    "/opt/ros/lyrical/opt/gz_sim_vendor/lib/python",
+    "/opt/ros/lyrical/opt/gz_transport_vendor/lib/python",
+    "/opt/ros/lyrical/opt/sdformat_vendor/lib/python",
+    "/opt/ros/lyrical/opt/gz_msgs_vendor/lib/python",
+    "/opt/ros/lyrical/opt/gz_math_vendor/lib/python",
+    "/opt/ros/lyrical/lib/python3.14/site-packages"
+  ],
+  "python.analysis.extraPaths": [
+    "/opt/ros/lyrical/opt/gz_sim_vendor/lib/python",
+    "/opt/ros/lyrical/opt/gz_transport_vendor/lib/python",
+    "/opt/ros/lyrical/opt/sdformat_vendor/lib/python",
+    "/opt/ros/lyrical/opt/gz_msgs_vendor/lib/python",
+    "/opt/ros/lyrical/opt/gz_math_vendor/lib/python",
+    "/opt/ros/lyrical/lib/python3.14/site-packages"
+  ]
+}

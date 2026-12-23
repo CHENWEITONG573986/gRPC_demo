@@ -1,0 +1,30 @@
+// helloworld.proto —— 第 2 章 Hello World 示例
+//
+// 定义一个最简单的 gRPC 服务：Greeter.SayHello。
+// 这是所有 gRPC 项目的起点，包含三要素：message(数据) + service(接口)。
+//
+// @author 陈维桐 <qinkili@126.com>
+
+syntax = "proto3";
+
+// 包名，生成 C++ 代码后对应命名空间 helloworld。
+package helloworld;
+
+// gRPC 服务定义。
+// 每个 rpc 方法 = 一个远程可调用的接口，形如:
+//   rpc 方法名(请求消息类型) returns (响应消息类型) {}
+service Greeter {
+  // 一元调用：客户端发一个 HelloRequest，服务端回一个 HelloReply。
+  // 大括号内目前为空，后续章节会在此声明流式接口。
+  rpc SayHello(HelloRequest) returns (HelloReply) {}
+}
+
+// 请求消息：携带调用参数。
+message HelloRequest {
+  string name = 1;  // 请求者姓名
+}
+
+// 响应消息：携带返回结果。
+message HelloReply {
+  string message = 1;  // 服务端返回的问候语
+}

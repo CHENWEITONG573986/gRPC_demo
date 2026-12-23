@@ -1,0 +1,23 @@
+{
+  "configurations": [
+    {
+      "name": "Linux",
+      // 注意: 本机 gRPC / Protobuf 安装在 miniconda 中。
+      // 头文件位于 ${env:HOME}/miniconda3/include，此处用 HOME 环境变量保证可移植性。
+      // 若你的安装位置不同，请相应修改。
+      "includePath": [
+        "${workspaceFolder}/**",
+        "${env:HOME}/miniconda3/include"
+      ],
+      "defines": [],
+      // 若执行过 CMake 构建（会生成 build/compile_commands.json），
+      // 编译器信息与头文件路径将以 compile_commands.json 为准，最准确。
+      "compileCommands": "${workspaceFolder}/build/compile_commands.json",
+      "compilerPath": "/usr/bin/g++",
+      "cStandard": "c17",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "linux-gcc-x64"
+    }
+  ],
+  "version": 4
+}

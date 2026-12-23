@@ -1,0 +1,43 @@
+// error_demo.proto —— 第 5 章：错误处理与状态码
+//
+// 定义一个会返回不同错误状态码的服务，用于演示 gRPC 的错误处理机制。
+//
+// @author 陈维桐 <qinkili@126.com>
+
+syntax = "proto3";
+
+package errors;
+
+// 除法请求。
+message DivideRequest {
+  int32 a = 1;  // 被除数
+  int32 b = 2;  // 除数
+}
+
+// 除法结果。
+message DivideReply {
+  double result = 1;  // 商
+}
+
+// 查询用户请求。
+message GetUserRequest {
+  string name = 1;  // 用户名
+}
+
+// 用户信息。
+message User {
+  string name = 1;  // 用户名
+  int32 age = 2;    // 年龄
+}
+
+// 错误演示服务。
+service ErrorDemo {
+  // 除法：除数为 0 时返回 INVALID_ARGUMENT。
+  rpc Divide(DivideRequest) returns (DivideReply) {}
+
+  // 查询用户：用户不存在时返回 NOT_FOUND。
+  rpc GetUser(GetUserRequest) returns (User) {}
+
+  // 创建用户：用户已存在时返回 ALREADY_EXISTS；名字为空返回 INVALID_ARGUMENT。
+  rpc CreateUser(User) returns (User) {}
+}

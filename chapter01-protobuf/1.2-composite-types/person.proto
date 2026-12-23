@@ -1,0 +1,51 @@
+// person.proto —— 1.2 复合类型示例
+//
+// 综合演示 repeated、enum、嵌套 message、oneof、map 等复合类型语法。
+//
+// @author 陈维桐 <qinkili@126.com>
+
+syntax = "proto3";
+
+package tutorial;
+
+// 电话号码类型枚举。
+// proto3 规定：枚举的第一个值必须为 0。
+enum PhoneType {
+  PHONE_TYPE_UNSPECIFIED = 0;  // 未指定（默认值）
+  PHONE_TYPE_MOBILE = 1;       // 移动电话
+  PHONE_TYPE_HOME = 2;         // 家庭电话
+  PHONE_TYPE_WORK = 3;         // 工作电话
+}
+
+// 电话号码消息：组合使用枚举字段。
+message PhoneNumber {
+  string number = 1;        // 号码
+  PhoneType type = 2;       // 类型（枚举）
+}
+
+// 人的消息：综合使用各类复合类型。
+message Person {
+  string name = 1;          // 姓名
+  int32 age = 2;            // 年龄
+
+  // repeated：零个或多个元素的列表。
+  repeated string emails = 3;         // 邮箱列表
+  repeated PhoneNumber phones = 4;    // 电话号码列表（消息列表）
+
+  // 嵌套消息：地址。
+  message Address {
+    string city = 1;        // 城市
+    string street = 2;      // 街道
+    string zip = 3;         // 邮编
+  }
+  Address address = 5;      // 地址（嵌套消息字段）
+
+  // oneof：最多只有一个字段会被设置，设置一个会自动清空其他。
+  oneof emergency_contact {
+    string emergency_email = 6;   // 紧急联系邮箱
+    string emergency_phone = 7;   // 紧急联系电话
+  }
+
+  // map：键值对集合。key 不能是 float/double/bytes。
+  map<string, int32> scores = 8;  // 科目 -> 分数
+}
